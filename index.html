@@ -24,7 +24,7 @@
                 <img src="assets/icons/icon-192.png" alt="Logo ListMercadão" class="app-logo">
                 ListMercadão
             </h2>
-            <button type="button" class="btn-secondary" onclick="abrirConfigSom()" style="width: 45px; height: 45px; padding: 0; border-radius: 50%;" title="Configurações de Som">
+            <button type="button" class="btn-secondary" onclick="abrirConfigSom()" style="width: 45px; height: 45px; padding: 0; border-radius: 50%;background: linear-gradient(135deg,  #fbf268 5%, #e6741d 70%, #ac4b01 100%);box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9)" title="Configurações de Som">
                 <i class="fas fa-cog" style="font-size: 20px;"></i>
             </button>
         </header>
@@ -41,7 +41,6 @@
 
         <!-- ==================== ABA MERCADO ==================== -->
         <div id="aba-mercado">
-            <!-- Gerenciamento de Listas e Saldo -->
             <div class="card">
                 <form id="gerenciarListas">
                     <input type="text" id="nomeLista" placeholder="📝 Nome da nova lista" required />
@@ -71,7 +70,6 @@
                 </form>
             </div>
 
-            <!-- Adicionar Produto (Manual ou Voz) -->
             <div class="card">
                 <form id="listaMercadao">
                     <div class="voice-input-row">
@@ -87,7 +85,6 @@
                 </form>
             </div>
 
-            <!-- Progresso da Compra -->
             <div class="card compra-progresso" id="compraProgressoCard" style="display:none;">
                 <div class="compra-progresso-topo"><strong><i class="fas fa-check-circle"></i> Progresso da compra</strong><span id="compraProgressoTexto">0 de 0 pegos</span></div>
                 <div class="progress-bar compra-progress-bar"><div class="progress-fill" id="compraProgressBar"></div></div>
@@ -95,7 +92,6 @@
                 <button type="button" id="desmarcarTodos" class="btn-secondary"><i class="fas fa-rotate-left"></i> Desmarcar todos</button>
             </div>
 
-            <!-- Estatísticas da Lista -->
             <div class="card" id="statsCard" style="display: none;">
                 <h3><i class="fas fa-chart-bar"></i> Estatísticas</h3>
                 <div class="stats-container">
@@ -120,10 +116,8 @@
                 </div>
             </div>
 
-            <!-- Container onde os produtos são renderizados via JS -->
             <div class="Listageral"></div>
 
-            <!-- Botões de Ação e Exportação -->
             <div class="buttons">
                 <button type="button" id="instalarApp" class="btn-warning" style="display:none;"><i class="fas fa-mobile-screen-button"></i> Instalar App</button>
                 <button type="button" class="btn-secondary" id="clean">
@@ -139,7 +133,6 @@
                 <label class="task-import">📥 Abrir lista recebida <input type="file" accept=".json,application/json" onchange="importarListaEditavel(this)"></label>
             </div>
 
-            <!-- Totais no Rodapé -->
             <div class="totalList">
                 <div>
                     <label for="totalListValor"><i class="fas fa-money-bill-wave"></i> Valor Total</label>
@@ -158,7 +151,6 @@
 
         <!-- ==================== ABA TAREFAS ==================== -->
         <div id="aba-tarefas" style="display: none;">
-            <!-- Formulário de Criação de Tarefa -->
             <div class="card">
                 <h3><i class="fas fa-tasks"></i> Gerenciador de Tarefas</h3>
                 <input type="text" id="tarefaTitulo" placeholder="📋 Título da tarefa..." required />
@@ -185,7 +177,6 @@
                 </button>
             </div>
 
-            <!-- Ferramentas, Filtros e Visualizações -->
             <div class="card task-tools">
                 <div class="task-tool-buttons">
                     <button type="button" class="btn-primary" onclick="exportarTarefasEditaveis()">📤 Enviar tarefas editáveis</button>
@@ -199,11 +190,9 @@
                 <label>Filtrar <input id="filtroTarefas" placeholder="Buscar título ou etiqueta" oninput="atualizarTarefas()"></label>
             </div>
 
-            <!-- Containers das Visualizações -->
             <div id="visaoCalendario" class="card" style="display:none"></div>
             <div id="visaoPainel" class="card" style="display:none"></div>
             
-            <!-- Quadro Kanban (Trello Style) -->
             <div class="tarefas-container" id="visaoQuadro">
                 <div class="coluna-tarefas" id="colunasTarefas">
                     <div class="coluna" id="coluna-pendente" ondrop="dropped(event)" ondragover="allowDrop(event)">
@@ -224,8 +213,6 @@
     </div>
 
     <!-- ==================== MODAIS ==================== -->
-
-    <!-- Modal de Edição de Produto -->
     <div id="editModal" class="modal">
         <div class="modal-content card">
             <h3><i class="fas fa-edit"></i> Editar Produto</h3>
@@ -243,7 +230,6 @@
         </div>
     </div>
 
-    <!-- Modal Editar Tarefa -->
     <div id="editTarefaModal" class="modal">
         <div class="modal-content card">
             <h3><i class="fas fa-edit"></i> Editar Tarefa</h3>
@@ -277,7 +263,6 @@
         </div>
     </div>
 
-    <!-- Modal de Configuração de Som -->
     <div id="configSomModal" class="modal">
         <div class="modal-content card">
             <h3><i class="fas fa-volume-up"></i> Configurações de Som</h3>
@@ -296,10 +281,8 @@
         </div>
     </div>
 
-    <!-- Container de Notificações Toast -->
     <div id="toastContainer" class="toast-container"></div>
 
-    <!-- Scripts (Ordem importa para dependências) -->
     <script src="assets/js/app.js"></script>
     <script src="assets/js/tarefas-plus.js"></script>
     <script src="assets/js/compartilhamento-alertas.js"></script>

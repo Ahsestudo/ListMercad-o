@@ -75,7 +75,6 @@ function tarefaParaCampos(t, prefix) {
 
 // ============================================================================
 // INTEGRAÇÃO COM O QUADRO ORIGINAL (Design Pattern: Decorator)
-// Reescreve funções base do app.js para injetar comportamentos extras.
 // ============================================================================
 
 const carregarTarefasBase = carregarTarefas;
@@ -129,7 +128,6 @@ alterarProgressoTarefa = function(id, v) {
     const a = encontrarTarefa(id);
     if (a) {
         normalizarTarefa(a.tarefa);
-        // Se houver checklist, o progresso é calculado por ele, bloqueando a barra manual.
         if (a.tarefa.checklist.length) {
             mostrarToast('warning', 'O progresso é calculado pelo checklist.');
             atualizarTarefas();
@@ -147,7 +145,6 @@ dropped = function(ev) {
     const a = encontrarTarefa(id);
     if (a) {
         normalizarTarefa(a.tarefa);
-        // Impede mover para "Concluída" se o checklist não estiver 100% completo.
         if (a.tarefa.checklist.length) {
             const destino = ev.currentTarget.id.replace('coluna-', '');
             if (destino === 'concluida' && a.tarefa.checklist.some(x => !x.feita)) {
@@ -185,8 +182,9 @@ function renderizarDetalhesTarefa() {
 
     document.getElementById('checklistEditor').innerHTML = checklistHeader + t.checklist.map((x, i) => `
         <div class="task-inline">
-            <label>
-                <input type="checkbox" ${x.feita ? 'checked' : ''} onchange="marcarEtapa(${i},this.checked)"> ${escaparHtml(x.texto)}
+            <label style="display:flex; align-items:flex-start; gap:8px; flex:1;">
+                <input type="checkbox" ${x.feita ? 'checked' : ''} onchange="marcarEtapa(${i},this.checked)" style="margin-top:2px; flex-shrink:0;"> 
+                <span style="flex:1; min-width:0; text-align:left;">${escaparHtml(x.texto)}</span>
             </label>
             <button type="button" class="btn-danger tarefa-btn" onclick="removerEtapa(${i})" aria-label="Remover etapa">×</button>
         </div>
@@ -307,10 +305,8 @@ atualizarTarefas = function() {
         if (!a) return;
         const t = normalizarTarefa(a.tarefa);
         
-        // Aplica o filtro de busca
         el.style.display = (t.titulo + ' ' + t.etiqueta).toLocaleLowerCase('pt-BR').includes(filtro) ? '' : 'none';
         
-        // Prepara os Badges (Etiquetas, Prioridade, Recorrência, Anexos e Progresso do Checklist)
         const feitas = t.checklist.filter(x => x.feita).length;
         const totalCheck = t.checklist.length;
         const pctCheck = totalCheck > 0 ? Math.round((feitas / totalCheck) * 100) : 0;
@@ -326,7 +322,6 @@ atualizarTarefas = function() {
             ${badgeCheck}`;
         el.insertBefore(h, el.querySelector('.tarefa-progresso'));
 
-        // Cria o bloco de checklist colapsável usando a tag nativa <details>
         const lista = document.createElement('details');
         lista.className = 'card-checklist';
         lista.innerHTML = `
@@ -353,7 +348,6 @@ atualizarTarefas = function() {
         
         el.insertBefore(lista, el.querySelector('.tarefa-progresso'));
         
-        // Desabilita a barra de progresso manual se houver checklist ativo
         if (t.checklist.length) {
             const range = el.querySelector('input[type=range]');
             if (range) {
@@ -363,7 +357,6 @@ atualizarTarefas = function() {
         }
     });
     
-    // Atualiza visualizações secundárias, se estiverem ativas
     if (visaoTarefas.atual === 'calendario') renderizarCalendario();
     if (visaoTarefas.atual === 'painel') renderizarPainel();
 };
@@ -448,9 +441,8 @@ async function importarBackupTarefas(input) {
 }
 
 // ============================================================================
-// RECORRÊNCIA E ALERTAS (VERIFICAÇÃO EM SEGUNDO PLANO)
+// RECORRÊNCIA E ALERTAS
 // ============================================================================
-
 function proximoPrazo(prazo, rec) {
     const d = new Date(prazo);
     if (rec === 'diaria') d.setDate(d.getDate() + 1);
@@ -467,7 +459,6 @@ function verificarRecorrencias() {
     let mudou = false;
     for (const t of [...todasTarefas()]) {
         normalizarTarefa(t);
-        // Se a tarefa está concluída, é recorrente e ainda não gerou a próxima.
         if (t.progresso !== 100 || t.recorrencia === 'nenhuma' || t.recorrenciaGerada || !t.prazo) continue;
         
         const novo = {
@@ -511,5 +502,4 @@ verificarAlertasTarefas = function() {
     verificarRecorrencias();
 };
 
-// Timer interno: só roda enquanto o app está ativo na tela (não é push em background real)
 setInterval(verificarRecorrencias, 60000);
