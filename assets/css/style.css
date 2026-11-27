@@ -5,7 +5,7 @@
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(0deg, #1e0236 20%, #b0b0b0 50%, #1e0236 100%);
+    background: linear-gradient(0deg, #ababab 20%, #ffffff 50%, #ababab 100%);
     min-height: 100vh;
     padding: 15px;
 }
@@ -16,7 +16,7 @@ body {
    Cabeçalho e Logo
    ========================================================================== */
 header {
-    background-color: #116504;
+    background-color: #067902;
     color: #fff;
     text-align: center;
     padding: 20px 15px;
@@ -39,7 +39,7 @@ header h2 {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
     object-fit: cover;
 }
 
@@ -74,7 +74,7 @@ input:focus, select:focus, textarea:focus {
 
 button {
     background: linear-gradient(135deg, #fd811f, #ff9a3d);
-    color: white;
+    color: rgb(66, 66, 66);
     cursor: pointer;
     border: none;
     font-weight: 600;
@@ -90,8 +90,8 @@ button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(253, 129
 button:active { transform: scale(0.98); }
 
 .btn-primary { background: linear-gradient(135deg, #1ffd3a, #4cff6c); color: #000; }
-.btn-danger { background: linear-gradient(135deg, #ff4757, #ff6b81); }
-.btn-secondary { background: linear-gradient(135deg, #747d8c, #a4b0be); }
+.btn-danger { background: linear-gradient(135deg, #fc182b, #ff6b81);  color: #ffffff;}
+.btn-secondary { background: linear-gradient(135deg,  #fc182b, #ff6b81); color: #ffffff;  }
 .btn-warning { background: linear-gradient(135deg, #ffa502, #ffb142); color: #000; }
 
 .buttons { display: flex; flex-direction: column; gap: 8px; margin: 15px 0; }
@@ -161,7 +161,7 @@ button:active { transform: scale(0.98); }
 .toast-success { border-color: #2ed573; background: #2ed573; }
 .toast-error { border-color: #ff4757; background: #ff4757; }
 .toast-warn { border-color: #ffa502; background: #ffa502; color: #000; }
-.toast-info { border-color: #3742fa; background: #3742fa; }
+.toast-info { border-color: #3742fa; background: #0612ff; }
 
 /* ==========================================================================
    Aba Tarefas - Quadro Kanban (Trello Style)
@@ -189,7 +189,6 @@ button:active { transform: scale(0.98); }
 .progresso-fill { height: 100%; background: linear-gradient(135deg, #fd811f, #ff9a3d); transition: width 0.5s ease; }
 .tarefa-drag-over { background: #f1f2f6; border: 2px dashed #fd811f; }
 
-/* Prazos de Tarefas */
 .tarefa-prazo { margin: 10px 0 6px; font-size: .9rem; opacity: .9; display: flex; gap: 7px; align-items: center; }
 .progresso-controles { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
 .progresso-controles input[type=range] { flex: 1; min-width: 100px; }
@@ -200,7 +199,7 @@ button:active { transform: scale(0.98); }
 .tarefa-btn { padding: 4px 8px !important; font-size: 12px !important; }
 
 /* ==========================================================================
-   Tarefas Plus - Checklist Estilo Trello (Correção de Texto Vertical)
+   Tarefas Plus - Checklist Estilo Trello (Totalmente Corrigido)
    ========================================================================== */
 .task-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
 .task-extras label { display: flex; flex-direction: column; gap: 5px; }
@@ -216,13 +215,11 @@ button:active { transform: scale(0.98); }
 .task-badges .priority-urgente { background: #ffbdbd; }
 .task-badges .priority-baixa { background: #d7f4d8; }
 
-/* Selo no cartão Kanban (☑️ X/Y) */
 .task-badge-check {
     background: #e2e8f0; color: #334155; display: inline-flex; align-items: center;
     gap: 5px; font-size: 12px; padding: 3px 8px; border-radius: 12px; font-weight: 600;
 }
 
-/* Container do Checklist Colapsável */
 .card-checklist {
     margin: 10px 0 12px; padding: 0; background: #f6f7f8;
     border-radius: 8px; color: #25313e; border: 1px solid #e2e8f0; overflow: hidden;
@@ -241,40 +238,111 @@ button:active { transform: scale(0.98); }
 .checklist-progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; margin: 0 0 10px 0; overflow: hidden; }
 .checklist-progress-fill { height: 100%; background: #61bd4f; transition: width 0.4s ease; border-radius: 4px; }
 
-.card-checklist-items { display: grid; gap: 4px; margin-bottom: 10px; }
-.card-checklist-item {
-    display: flex; align-items: flex-start; gap: 10px; padding: 8px 6px;
-    border-radius: 6px; font-size: 14px; transition: background 0.2s; cursor: pointer;
-}
-.card-checklist-item:hover { background: #e9edf4; }
+.card-checklist-items { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; width: 100%; }
 
-/* Correção crucial para evitar que o texto quebre letra por letra no flexbox */
-.card-checklist-item span {
-    flex: 1; text-align: left; word-break: normal; overflow-wrap: break-word;
-    min-width: 0; line-height: 1.4;
+/* ==========================================================================
+   Checklist 
+   ========================================================================== */
+.card-checklist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* Transformamos o item em um GRID de 3 colunas */
+.card-checklist-item {
+    display: grid;
+    grid-template-columns: 24px 1fr auto; /* Coluna 1: Check | Coluna 2: Texto | Coluna 3: Botão X */
+    align-items: start;
+    gap: 8px;
+    padding: 8px 6px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background 0.2s;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card-checklist-item:hover {
+    background: #e9edf4;
 }
 
 .card-checklist-item input[type="checkbox"] {
-    accent-color: #61bd4f; width: 18px; height: 18px;
-    cursor: pointer; margin-top: 2px; flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    accent-color: #61bd4f;
+    cursor: pointer;
+    margin: 0;
+    margin-top: 2px;
 }
-.card-checklist-item input[type="checkbox"]:checked + span { text-decoration: line-through; color: #94a3b8; }
+
+/* O texto agora ocupa o espaço restante de forma inteligente */
+.card-checklist-item span {
+    flex: 1;
+    min-width: 0; /* Impede o esmagamento */
+    white-space: normal !important; /* Força o texto a ficar na horizontal */
+    word-break: normal !important; /* Não quebra palavras no meio */
+    overflow-wrap: break-word; /* Só quebra se a palavra for maior que a tela */
+    line-height: 1.4;
+    padding-top: 2px;
+    display: block;
+    text-align: left;
+}
+
+.card-checklist-item input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
 
 .card-checklist-remove {
-    border: none; background: transparent; color: #94a3b8; font-size: 18px;
-    cursor: pointer; padding: 0 5px; opacity: 0; transition: opacity 0.2s, color 0.2s; flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0;
 }
-.card-checklist-item:hover .card-checklist-remove { opacity: 1; }
-.card-checklist-remove:hover { color: #ef4444; }
 
-.card-checklist-add { display: flex; gap: 6px; }
-.card-checklist-add input {
-    min-width: 0; flex: 1; padding: 8px; border: 1px solid #cbd5e1;
-    border-radius: 6px; font-size: 13px; margin-top: 0;
+.card-checklist-item:hover .card-checklist-remove {
+    color: #ef4444;
 }
+
+.card-checklist-add {
+    display: flex;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.card-checklist-add input {
+    min-width: 0;
+    flex: 1;
+    padding: 7px 9px;
+    border: 1px solid #d5dbe3;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-top: 0;
+}
+
 .card-checklist-add button {
-    width: 35px; border: 0; border-radius: 6px; background: #16856b;
-    color: white; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    width: 35px;
+    border: 0;
+    border-radius: 6px;
+    background: #16856b;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* ==========================================================================
@@ -294,7 +362,7 @@ button:active { transform: scale(0.98); }
 }
 
 /* ==========================================================================
-   Responsividade (Telas Maiores e Muito Pequenas)
+   Responsividade
    ========================================================================== */
 @media (min-width: 768px) {
     .container { max-width: 600px; }
