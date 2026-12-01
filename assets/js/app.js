@@ -832,3 +832,11 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+// Fechar modal ao clicar fora
+window.addEventListener('click', (e) => {
+    if (e.target === dom.editModal) fecharModal();
+    if (e.target === dom.editTarefaModal) fecharTarefaModal();
+    // Adicione estas duas linhas:
+    if (e.target === document.getElementById('configSomModal')) fecharConfigSom();
+    if (e.target === document.getElementById('ajudaModal')) fecharAjuda();
+});

@@ -90,8 +90,8 @@ button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(253, 129
 button:active { transform: scale(0.98); }
 
 .btn-primary { background: linear-gradient(135deg, #1ffd3a, #4cff6c); color: #000; }
-.btn-danger { background: linear-gradient(135deg, #fc182b, #ff6b81);  color: #ffffff;}
-.btn-secondary { background: linear-gradient(135deg,  #fc182b, #ff6b81); color: #ffffff;  }
+.btn-danger { background: linear-gradient(135deg, #fc182b, #ff6b81); color: #ffffff; }
+.btn-secondary { background: linear-gradient(135deg, #fc182b, #ff6b81); color: #ffffff; }
 .btn-warning { background: linear-gradient(135deg, #ffa502, #ffb142); color: #000; }
 
 .buttons { display: flex; flex-direction: column; gap: 8px; margin: 15px 0; }
@@ -100,21 +100,87 @@ button:active { transform: scale(0.98); }
 /* ==========================================================================
    Estilos Específicos da Aba Mercado
    ========================================================================== */
-.Listageral { width: 100%; margin: 20px auto; display: flex; flex-direction: column; gap: 10px; }
+.Listageral { 
+    width: 100%; 
+    margin: 20px auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
 
+/* Layout em Grid para manter tudo na mesma linha no celular */
 .list-produtos {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 15px;
+    display: grid;
+    /* Colunas: Botão | Texto | Qtd | Valor | Total | Editar | Excluir */
+    grid-template-columns: auto 1fr auto auto auto auto auto;
+    align-items: center;
+    gap: 6px;
+    padding: 10px;
     background: linear-gradient(135deg, #f8f9fa, #e9ecef);
     border-radius: 10px;
     border-left: 4px solid #fd811f;
     animation: slideInLeft 0.4s ease;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.produto-acoes { display: flex; gap: 8px; justify-content: center; width: 100%; margin-top: 10px; }
-.produto-acoes button { flex: 1; min-width: auto; padding: 8px; font-size: 14px; }
+/* Botão de Pegar */
+.list-produtos .btn-check {
+    width: 85px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Nome do Produto */
+.list-produtos .produto-texto {
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0; /* Impede o esmagamento do texto */
+    white-space: nowrap; /* Força o texto a ficar na horizontal */
+    overflow: hidden; /* Esconde o que passar do limite */
+    text-overflow: ellipsis; /* Coloca "..." se o nome for muito grande */
+    text-align: left;
+}
+
+/* Quantidade, Valor e Total */
+.list-produtos > span:not(.produto-texto) {
+    font-size: 12px;
+    white-space: nowrap; /* Não deixa os números quebrarem */
+    color: #4a5568;
+}
+
+/* Botões de Editar e Excluir */
+.list-produtos > .btn-primary,
+.list-produtos > .btn-danger {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Efeito Visual do Produto Marcado como "Peguei" */
+.produto-comprado {
+    opacity: 0.65;
+    border-left-color: #1fca45;
+    background: #affec0; /* Cor verde clarinha que você escolheu */
+}
+
+.produto-comprado .produto-texto {
+    text-decoration: line-through; /* Risca o texto */
+    color: #719685; /* Cor do texto riscado */
+}
 
 .totalList { display: flex; flex-direction: column; gap: 12px; margin: 20px auto; }
 .totalList > div { text-align: center; }
@@ -134,77 +200,6 @@ button:active { transform: scale(0.98); }
 
 .progress-bar { width: 100%; height: 6px; background: #e0e0e0; border-radius: 3px; margin-top: 10px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(135deg, #1ffd3a, #4cff6c); transition: width 0.5s ease; width: 0%; }
-.Listageral { 
-    width: 100%; 
-    margin: 20px auto; 
-    display: flex; 
-    flex-direction: column; 
-    gap: 10px; 
-}
-
-.list-produtos {
-    display: flex;
-    flex-wrap: wrap; /* Permite que os itens pulem de linha se não couberem */
-    align-items: center;
-    gap: 10px;
-    padding: 15px;
-    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-    border-radius: 10px;
-    border-left: 4px solid #fd811f;
-    animation: slideInLeft 0.4s ease;
-    box-sizing: border-box;
-}
-
-/* 1. Botão de Pegar */
-.list-produtos .btn-check {
-    flex: 0 0 auto;
-    min-width: 80px;
-    margin: 0;
-}
-
-/* 2. Nome do Produto */
-.list-produtos .produto-texto {
-    flex: 1 1 150px; /* Base de 150px, cresce se houver espaço */
-    min-width: 0;    /* O SEGREDO: Impede que o navegador esmague o texto */
-    font-weight: bold;
-    font-size: 16px;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-/* 3, 4, 5. Quantidade, Valor Unitário e Total */
-.list-produtos > span:not(.produto-texto) {
-    flex: 0 0 auto;
-    font-size: 14px;
-    white-space: nowrap; /* Mantém os números na mesma linha */
-}
-
-/* 6 e 7. Botões de Editar e Excluir */
-.list-produtos > .btn-primary,
-.list-produtos > .btn-danger {
-    flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Ajuste para telas maiores */
-@media (min-width: 768px) {
-    .list-produtos {
-        flex-wrap: nowrap; /* Em telas grandes, tenta manter tudo na mesma linha */
-    }
-    .list-produtos .produto-texto {
-        flex: 1 1 auto;
-    }
-}
 
 /* ==========================================================================
    Modais e Notificações Toast
@@ -309,10 +304,8 @@ button:active { transform: scale(0.98); }
 .checklist-progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; margin: 0 0 10px 0; overflow: hidden; }
 .checklist-progress-fill { height: 100%; background: #61bd4f; transition: width 0.4s ease; border-radius: 4px; }
 
-.card-checklist-items { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; width: 100%; }
-
 /* ==========================================================================
-   Checklist 
+   Checklist (Layout Horizontal Corrigido)
    ========================================================================== */
 .card-checklist-items {
     display: flex;
@@ -350,7 +343,7 @@ button:active { transform: scale(0.98); }
     margin-top: 2px;
 }
 
-/* O texto agora ocupa o espaço restante de forma inteligente */
+/* O texto ocupa o espaço restante de forma inteligente */
 .card-checklist-item span {
     flex: 1;
     min-width: 0; /* Impede o esmagamento */
@@ -417,69 +410,6 @@ button:active { transform: scale(0.98); }
 }
 
 /* ==========================================================================
-   Animações
-   ========================================================================== */
-@keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes modalSlideIn { from { opacity: 0; transform: translate(-50%, -60%); } to { opacity: 1; transform: translate(-50%, -50%); } }
-@keyframes toastSlideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
-
-@keyframes toastSlideOut {
-    from { opacity: 1; transform: translateX(0); }
-    to { opacity: 0; transform: translateX(100px); }
-}
-
-/* ==========================================================================
-   Responsividade
-   ========================================================================== */
-@media (min-width: 768px) {
-    .container { max-width: 600px; }
-    .buttons { flex-direction: row; flex-wrap: wrap; }
-    .buttons button { flex: 1; min-width: 140px; }
-    .list-produtos { flex-direction: row; align-items: center; justify-content: space-between; }
-    .produto-acoes { width: auto; margin-top: 0; justify-content: flex-end; }
-    .totalList { flex-direction: row; }
-    .stats-container { grid-template-columns: repeat(3, 1fr); }
-    .saldo-container { flex-direction: row; align-items: center; }
-    .saldo-input-group { flex: 1; }
-    .coluna-tarefas { grid-template-columns: repeat(3, 1fr); }
-    .list-produtos .btn-check { width: auto; min-width: 90px; }
-}
-
-@media (max-width: 360px) {
-    body { padding: 10px; }
-    .card { padding: 15px 10px; }
-    h2 { font-size: 24px; }
-    button, input, select, textarea { font-size: 14px; padding: 10px; }
-}
-/* ==========================================================================
-   Correção: Efeito visual do produto marcado como "Peguei" na Aba Mercado
-   ========================================================================== */
-.produto-comprado {
-    opacity: 0.65;
-    border-left-color: #1fca45;
-    background: #affec0;
-}
-
-.produto-comprado .produto-texto {
-    text-decoration: line-through;
-    color: #719685;
-}
-
-/* Garante que o nome do produto não quebre as letras na vertical */
-.list-produtos .produto-texto {
-    flex: 1;
-    min-width: 0;
-    word-break: break-word;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-/* ==========================================================================
    Estilos para o Modal de Ajuda
    ========================================================================== */
 .ajuda-item {
@@ -520,4 +450,163 @@ button:active { transform: scale(0.98); }
     color: #636e72;
     line-height: 1.4;
     margin: 0;
+}
+
+/* ==========================================================================
+   Animações
+   ========================================================================== */
+@keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalSlideIn { from { opacity: 0; transform: translate(-50%, -60%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes toastSlideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+@keyframes toastSlideOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(100px); }
+}
+
+/* ==========================================================================
+   Responsividade
+   ========================================================================== */
+@media (min-width: 768px) {
+    .container { max-width: 600px; }
+    .buttons { flex-direction: row; flex-wrap: wrap; }
+    .buttons button { flex: 1; min-width: 140px; }
+    .totalList { flex-direction: row; }
+    .stats-container { grid-template-columns: repeat(3, 1fr); }
+    .saldo-container { flex-direction: row; align-items: center; }
+    .saldo-input-group { flex: 1; }
+    .coluna-tarefas { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Ajustes finos para telas muito pequenas (ex: 320px) */
+@media (max-width: 400px) {
+    body { padding: 10px; }
+    .card { padding: 15px 10px; }
+    h2 { font-size: 24px; }
+    button, input, select, textarea { font-size: 14px; padding: 10px; }
+    
+    .list-produtos {
+        gap: 4px;
+        padding: 8px;
+    }
+    .list-produtos .btn-check {
+        width: 70px;
+        font-size: 12px;
+    }
+    .list-produtos > span:not(.produto-texto) {
+        font-size: 11px;
+    }
+    .list-produtos > .btn-primary,
+    .list-produtos > .btn-danger {
+        width: 32px;
+        height: 32px;
+    }
+}
+/* ==========================================================================
+   CORREÇÃO DEFINITIVA: Forçar Layout Horizontal na Aba Mercado
+   ========================================================================== */
+.list-produtos {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto auto auto auto auto !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Impede o botão "Pegar" de ocupar a linha toda */
+.list-produtos .btn-check {
+    width: auto !important;
+    min-width: 75px !important;
+    height: 34px !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    border-radius: 6px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Nome do produto: fica na horizontal e corta com "..." se for grande */
+.list-produtos .produto-texto {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    margin: 0 4px !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: left !important;
+    display: block !important;
+}
+
+/* Números (Qtd, Valor, Total) */
+.list-produtos > span:not(.produto-texto) {
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    color: #4a5568 !important;
+}
+
+/* Botões de Editar (Lápis) e Excluir (Lixeira) */
+.list-produtos > .btn-primary,
+.list-produtos > .btn-danger {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 32px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Cor do produto marcado como "Peguei" */
+.produto-comprado {
+    background: #affec0 !important;
+    border-left-color: #1fca45 !important;
+    opacity: 0.8 !important;
+}
+.produto-comprado .produto-texto {
+    text-decoration: line-through !important;
+    color: #719685 !important;
+}
+/* ==========================================================================
+   Correção do Botão de Microfone ao lado do Input
+   ========================================================================== */
+.voice-input-row {
+    display: flex;
+    align-items: center; /* Alinha o centro do botão com o centro do input */
+    gap: 8px; /* Espaço entre o input e o botão */
+    width: 100%;
+}
+
+.voice-input-row input {
+    flex: 1; /* O input ocupa todo o espaço restante */
+    margin-top: 0; /* Remove a margem global para alinhar no topo */
+}
+
+.voice-input-row .btn-voice {
+    width: 50px !important; /* Define uma largura fixa */
+    height: 48px !important; /* Define uma altura fixa para igualar ao input */
+    flex: 0 0 50px !important; /* Impede o botão de ser esmagado */
+    margin-top: 0 !important; /* O SEGREDO: Remove a margem superior que jogava ele pra baixo */
+    padding: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px; /* Tamanho do ícone */
+    background: linear-gradient(135deg, #fd811f, #ff9a3d);
+}
+
+/* Opcional: Um efeito bonito de piscar enquanto estiver ouvindo */
+.btn-voice.ouvindo {
+    animation: pulse 0.8s infinite;
+    background: #ff4757 !important;
 }
