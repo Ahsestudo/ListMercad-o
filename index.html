@@ -24,9 +24,15 @@
                 <img src="assets/icons/icon-192.png" alt="Logo ListMercadão" class="app-logo">
                 ListMercadão
             </h2>
-            <button type="button" class="btn-secondary" onclick="abrirConfigSom()" style="width: 45px; height: 45px; padding: 0; border-radius: 50%;background: linear-gradient(135deg,  #fbf268 5%, #e6741d 70%, #ac4b01 100%);box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9)" title="Configurações de Som">
-                <i class="fas fa-cog" style="font-size: 20px;"></i>
-            </button>
+            <div style="display: flex; gap: 8px;">
+                <!-- Botão de Ajuda -->
+                <button type="button" class="btn-primary" onclick="abrirAjuda()" style="width: 45px; height: 45px; padding: 0; border-radius: 50%;background: linear-gradient(135deg,  #fbf268 5%, #e6741d 70%, #ac4b01 100%);box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9)" title="Como usar o App">
+                    <i class="fas fa-question" style="font-size: 20px;color:rgb(255, 255, 255)"></i>
+                </button>
+                <button type="button" class="btn-secondary" onclick="abrirConfigSom()" style="width: 45px; height: 45px; padding: 0; border-radius: 50%;background: linear-gradient(135deg,  #fbf268 5%, #e6741d 70%, #ac4b01 100%);box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9)" title="Configurações de Som">
+                    <i class="fas fa-cog" style="font-size: 20px;"></i>
+                </button>
+            </div>
         </header>
 
         <!-- Abas de Navegação Principal -->
@@ -280,7 +286,58 @@
             </div>
         </div>
     </div>
+        <!-- NOVO MODAL DE AJUDA -->
+    <div id="ajudaModal" class="modal">
+        <div class="modal-content card" style="max-height: 85vh; overflow-y: auto;">
+            <h3 style="text-align: center; margin-bottom: 15px; color: #fd811f;"><i class="fas fa-graduation-cap"></i> Como usar o ListMercadão</h3>
+            
+            <div class="ajuda-item">
+                <div class="ajuda-icon"><i class="fas fa-shopping-basket"></i></div>
+                <div>
+                    <strong>Criando Listas</strong>
+                    <p>Vá na aba "Mercado", digite um nome (ex: "Compra do mês") e clique em Criar Lista. Você pode definir um saldo para não estourar o orçamento!</p>
+                </div>
+            </div>
 
+            <div class="ajuda-item">
+                <div class="ajuda-icon"><i class="fas fa-microphone"></i></div>
+                <div>
+                    <strong>Adicionando Itens</strong>
+                    <p>Adicione produtos manualmente preenchendo nome, quantidade e valor. Ou use o <strong>botão de microfone</strong> e fale: "Adicionar 3 leites a 5 reais".</p>
+                </div>
+            </div>
+
+            <div class="ajuda-item">
+                <div class="ajuda-icon"><i class="fas fa-check-circle" style="color: #61bd4f;"></i></div>
+                <div>
+                    <strong>Fazendo as Compras</strong>
+                    <p>Conforme você pega os itens no supermercado, clique em <strong>"Pegar"</strong>. O item ficará riscado e o app calculará quanto dinheiro já foi gasto e quanto falta.</p>
+                </div>
+            </div>
+
+            <div class="ajuda-item">
+                <div class="ajuda-icon"><i class="fas fa-tasks" style="color: #ffa502;"></i></div>
+                <div>
+                    <strong>Gerenciando Tarefas</strong>
+                    <p>Na aba "Tarefas", você pode organizar seus afazeres em um quadro estilo Trello. Clique em um cartão para adicionar um <strong>Checklist</strong> e dividir a tarefa em pequenos passos.</p>
+                </div>
+            </div>
+
+            <div class="ajuda-item">
+                <div class="ajuda-icon"><i class="fas fa-file-export"></i></div>
+                <div>
+                    <strong>Compartilhando</strong>
+                    <p>Use os botões no final da lista para enviar a lista pelo <strong>WhatsApp</strong>, baixar em TXT ou enviar um arquivo JSON para abrir em outro celular.</p>
+                </div>
+            </div>
+
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button type="button" class="btn-primary" onclick="fecharAjuda()">
+                    <i class="fas fa-rocket"></i> Entendi, vamos começar!
+                </button>
+            </div>
+        </div>
+    </div>
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="assets/js/app.js"></script>

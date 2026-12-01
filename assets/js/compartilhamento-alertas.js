@@ -187,3 +187,13 @@ async function importarTarefasEditaveis(input) {
         input.value = '';
     }
 }
+// ============================================================================
+// CONTROLE DO MODAL DE AJUDA
+// ============================================================================
+function abrirAjuda() {
+    document.getElementById('ajudaModal').style.display = 'block';
+}
+
+function fecharAjuda() {
+    document.getElementById('ajudaModal').style.display = 'none';
+}
