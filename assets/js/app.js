@@ -628,13 +628,42 @@ function interpretarVoz(frase) {
 // INSTALAÇÃO E NAVEGAÇÃO PWA
 // Fluxo de instalação e troca de telas.
 // ============================================================================
+// ============================================================================
+// INSTALAÇÃO E NAVEGAÇÃO PWA
+// ============================================================================
 let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (dom.instalarApp) dom.instalarApp.style.display = "flex"; });
-dom.instalarApp?.addEventListener("click", async () => {
-    if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; dom.instalarApp.style.display = "none";
-});
-window.addEventListener("appinstalled", () => mostrarToast("success", "ListMercadão instalado no celular!"));
 
+// O navegador avisa que o app está pronto para ser instalado
+window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+});
+
+// Quando o usuário clica no botão
+dom.instalarApp?.addEventListener("click", async () => {
+    if (!deferredPrompt) {
+        // Se o navegador não suportar ou for iPhone (iOS), mostra as instruções manuais
+        mostrarToast("info", "Para instalar no iPhone, toque no ícone de Compartilhar (quadrado com seta para cima) e escolha 'Adicionar à Tela de Início'. No Android, vá no menu (3 pontinhos) e toque em 'Instalar Aplicativo'.", {
+            tempo: 10000,
+            prioridade: "alta"
+        });
+        return;
+    }
+    
+    // Se o navegador suportar (Android/Chrome), abre a janela de instalação
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === "accepted") {
+        mostrarToast("success", "Instalando o ListMercadão...");
+    }
+    deferredPrompt = null;
+});
+
+// Esconde o botão se o app for instalado com sucesso
+window.addEventListener("appinstalled", () => {
+    mostrarToast("success", "ListMercadão instalado no celular!");
+    if (dom.instalarApp) dom.instalarApp.style.display = "none";
+});
 // ========== SISTEMA DE TAREFAS ==========
 
 // Sistema de Abas
